@@ -2,6 +2,7 @@ import { redirect } from "next/navigation"
 import { createClient } from "@/lib/supabase/server"
 import { AppSidebar } from "@/components/dashboard/app-sidebar"
 import { SignOutButton } from "@/components/auth/sign-out-button"
+import { ResumeOnboardingModal } from "@/components/dashboard/resume-onboarding-modal"
 import {
   SidebarInset,
   SidebarProvider,
@@ -16,11 +17,19 @@ export default async function DashboardLayout({
   children: React.ReactNode
 }) {
   const supabase = await createClient()
-  const { data, error } = await supabase.auth.getClaims()
+  const { data, error } = await supabase.auth.getUser()
 
-  if (error || !data?.claims) {
+  if (error || !data?.user) {
     redirect("/login")
   }
+
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("onboarding_completed")
+    .eq("id", data.user.id)
+    .single()
+
+  const hasCompletedOnboarding = profile?.onboarding_completed || false
 
   return (
     <SidebarProvider defaultOpen>
@@ -39,6 +48,7 @@ export default async function DashboardLayout({
           </header>
           <div className="flex flex-1 flex-col">{children}</div>
         </SidebarInset>
+        <ResumeOnboardingModal hasCompletedOnboarding={hasCompletedOnboarding} />
       </TooltipProvider>
     </SidebarProvider>
   )
