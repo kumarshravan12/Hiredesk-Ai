@@ -27,6 +27,8 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar"
 import { Progress } from "@/components/ui/progress"
+import { Logo } from "@/components/ui/logo"
+import { cn } from "@/lib/utils"
 
 const CREDITS_USED = 150
 const CREDITS_TOTAL = 200
@@ -88,30 +90,26 @@ function SidebarCredits() {
   }
 
   return (
-    <div className="rounded-xl border border-sidebar-border bg-sidebar-accent/50 p-3 shadow-sm backdrop-blur-md">
+    <div className="rounded-xl border border-emerald-500/15 bg-gradient-to-br from-emerald-500/10 to-emerald-500/0 p-4 shadow-md backdrop-blur-md">
       <div className="mb-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="flex size-6 items-center justify-center rounded-full bg-sidebar-primary/20">
+          <div className="flex size-6 items-center justify-center rounded-full bg-emerald-500/20 shadow-inner">
             <HugeiconsIcon
               icon={Coins01Icon}
               strokeWidth={2}
-              className="size-3.5 text-sidebar-primary"
+              className="size-3.5 text-primary"
             />
           </div>
-          <span className="text-xs font-medium">Credits</span>
+          <span className="text-xs font-semibold tracking-wide">Credits remaining</span>
         </div>
-        <span className="text-xs font-semibold tabular-nums text-foreground">
+        <span className="text-xs font-bold tabular-nums text-primary">
           {CREDITS_REMAINING} left
         </span>
       </div>
-      <Progress value={CREDITS_PERCENT} className="h-1.5" />
-      <div className="mt-2 flex w-full items-center justify-between">
-        <span className="text-[10px] text-muted-foreground font-medium">
-          {CREDITS_USED} used
-        </span>
-        <span className="text-[10px] text-muted-foreground font-medium">
-          {CREDITS_TOTAL} total
-        </span>
+      <Progress value={CREDITS_PERCENT} className="h-2 bg-zinc-800/50" />
+      <div className="mt-2.5 flex w-full items-center justify-between text-[10px] text-muted-foreground font-semibold">
+        <span>{CREDITS_USED} used</span>
+        <span>{CREDITS_TOTAL} total</span>
       </div>
     </div>
   )
@@ -136,13 +134,12 @@ export function AppSidebar() {
               size="lg"
               render={<Link href="/dashboard" />}
               tooltip="Hiredesk AI"
+              className="hover:bg-transparent"
             >
-              <div className="flex aspect-square size-8 items-center justify-center rounded-full bg-sidebar-primary text-sidebar-primary-foreground">
-                <span className="text-xs font-bold">AI</span>
-              </div>
-              <div className="grid flex-1 text-left leading-tight">
-                <span className="truncate font-semibold">Hiredesk AI</span>
-                <span className="truncate text-xs text-muted-foreground">
+              <Logo className="size-8 shrink-0" />
+              <div className="grid flex-1 text-left leading-tight ml-1.5">
+                <span className="truncate font-extrabold text-lg tracking-tight bg-gradient-to-r from-primary to-emerald-400 bg-clip-text text-transparent">Hiredesk AI</span>
+                <span className="truncate text-[10px] tracking-widest uppercase font-bold text-muted-foreground">
                   Dashboard
                 </span>
               </div>
@@ -154,42 +151,60 @@ export function AppSidebar() {
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupContent>
-            <SidebarMenu>
-              {mainNavItems.map((item) => (
-                <SidebarMenuItem key={item.href}>
-                  <SidebarMenuButton
-                    isActive={isActive(item.href)}
-                    tooltip={item.title}
-                    render={<Link href={item.href} />}
-                  >
-                    <HugeiconsIcon icon={item.icon} strokeWidth={2} />
-                    <span>{item.title}</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
+            <SidebarMenu className="gap-1">
+              {mainNavItems.map((item) => {
+                const active = isActive(item.href)
+                return (
+                  <SidebarMenuItem key={item.href}>
+                    <SidebarMenuButton
+                      isActive={active}
+                      tooltip={item.title}
+                      render={<Link href={item.href} />}
+                      className={cn(
+                        "relative transition-all duration-200 h-10 px-3",
+                        active 
+                          ? "bg-gradient-to-r from-primary/10 to-primary/0 text-primary font-semibold border-l-2 border-primary rounded-l-none pl-3" 
+                          : "text-muted-foreground hover:text-foreground hover:bg-zinc-900/30"
+                      )}
+                    >
+                      <HugeiconsIcon icon={item.icon} strokeWidth={2} className={cn("size-4", active && "text-primary")} />
+                      <span>{item.title}</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                )
+              })}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
 
       <SidebarFooter>
-        <SidebarSeparator />
-        <SidebarGroup className="py-0">
-          <SidebarGroupContent className="space-y-2">
+        <SidebarSeparator className="bg-zinc-800/40" />
+        <SidebarGroup className="py-2">
+          <SidebarGroupContent className="space-y-4">
             <SidebarCredits />
-            <SidebarMenu>
-              {footerNavItems.map((item) => (
-                <SidebarMenuItem key={item.href}>
-                  <SidebarMenuButton
-                    isActive={isActive(item.href)}
-                    tooltip={item.title}
-                    render={<Link href={item.href} />}
-                  >
-                    <HugeiconsIcon icon={item.icon} strokeWidth={2} />
-                    <span>{item.title}</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
+            <SidebarMenu className="gap-1">
+              {footerNavItems.map((item) => {
+                const active = isActive(item.href)
+                return (
+                  <SidebarMenuItem key={item.href}>
+                    <SidebarMenuButton
+                      isActive={active}
+                      tooltip={item.title}
+                      render={<Link href={item.href} />}
+                      className={cn(
+                        "relative transition-all duration-200 h-10 px-3",
+                        active 
+                          ? "bg-gradient-to-r from-primary/10 to-primary/0 text-primary font-semibold border-l-2 border-primary rounded-l-none pl-3" 
+                          : "text-muted-foreground hover:text-foreground hover:bg-zinc-900/30"
+                      )}
+                    >
+                      <HugeiconsIcon icon={item.icon} strokeWidth={2} className={cn("size-4", active && "text-primary")} />
+                      <span>{item.title}</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                )
+              })}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
