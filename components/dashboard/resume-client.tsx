@@ -130,7 +130,7 @@ export default function ResumeClient({ initialResumes }: { initialResumes: Resum
       </div>
 
       {/* Upload Section */}
-      <div className="rounded-2xl border border-zinc-800/40 bg-gradient-to-b from-zinc-900/40 to-zinc-950/20 shadow-xl backdrop-blur-sm">
+      <div className="rounded-2xl border border-border bg-linear-to-b from-card to-card/50 shadow-xl backdrop-blur-xs">
         <div className="p-6">
           <h2 className="text-xl font-bold tracking-tight mb-1">Upload another resume</h2>
           <p className="text-sm text-muted-foreground mb-6">Upload a new version to update your profile data.</p>
@@ -138,14 +138,14 @@ export default function ResumeClient({ initialResumes }: { initialResumes: Resum
           <div 
             className={`border-2 border-dashed rounded-2xl p-10 flex flex-col items-center justify-center text-center transition-all duration-300 ${
               isDragging 
-                ? 'border-primary bg-primary/5 shadow-[0_0_15px_rgba(172,244,23,0.05)]' 
-                : 'border-zinc-800 hover:border-zinc-700 hover:bg-zinc-900/10'
+                ? 'border-primary bg-primary/5 shadow-[0_0_15px_rgba(var(--color-primary),0.05)]' 
+                : 'border-border hover:border-border/80 hover:bg-muted/30'
             }`}
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
           >
-            <div className="p-3 bg-zinc-900/50 rounded-2xl border border-zinc-800/60 mb-4 shadow-inner">
+            <div className="p-3 bg-muted rounded-2xl border border-border mb-4 shadow-inner">
               <CloudUpload className="size-8 text-primary" />
             </div>
             <p className="font-bold tracking-tight text-sm">Drop your resume here</p>
@@ -162,7 +162,7 @@ export default function ResumeClient({ initialResumes }: { initialResumes: Resum
               variant="outline" 
               onClick={() => fileInputRef.current?.click()}
               disabled={isUploading}
-              className="rounded-xl px-6 border-zinc-800 hover:bg-zinc-800/50 hover:text-foreground active:scale-[0.98] transition-all duration-150"
+              className="rounded-xl px-6 border-border hover:bg-muted hover:text-foreground active:scale-[0.98] transition-all duration-150"
             >
               {isUploading ? <Loader2 className="mr-2 size-4 animate-spin text-primary" /> : null}
               {isUploading ? "Uploading & parsing..." : "Choose file"}
@@ -172,8 +172,8 @@ export default function ResumeClient({ initialResumes }: { initialResumes: Resum
       </div>
 
       {/* Resumes List Section */}
-      <div className="rounded-2xl border border-zinc-800/40 bg-gradient-to-b from-zinc-900/40 to-zinc-950/20 shadow-xl backdrop-blur-sm overflow-hidden">
-        <div className="p-6 pb-4 border-b border-zinc-800/40">
+      <div className="rounded-2xl border border-border bg-linear-to-b from-card to-card/50 shadow-xl backdrop-blur-xs overflow-hidden">
+        <div className="p-6 pb-4 border-b border-border">
           <h2 className="text-xl font-bold tracking-tight">Your resumes</h2>
         </div>
         
@@ -184,7 +184,7 @@ export default function ResumeClient({ initialResumes }: { initialResumes: Resum
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
-              <thead className="text-xs text-muted-foreground border-b border-zinc-800/40 uppercase tracking-widest font-bold bg-zinc-900/20">
+              <thead className="text-xs text-muted-foreground border-b border-border uppercase tracking-widest font-bold bg-muted/30">
                 <tr>
                   <th className="px-6 py-4.5 font-bold">File</th>
                   <th className="px-6 py-4.5 font-bold">Uploaded</th>
@@ -193,16 +193,16 @@ export default function ResumeClient({ initialResumes }: { initialResumes: Resum
                   <th className="px-6 py-4.5 font-bold text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-800/20">
+              <tbody className="divide-y divide-border/40">
                 {initialResumes.map((resume, idx) => (
-                  <tr key={resume.id} className="hover:bg-zinc-900/20 transition-all duration-150 group">
+                  <tr key={resume.id} className="hover:bg-muted/40 transition-all duration-150 group">
                     <td className="px-6 py-4 font-bold flex items-center gap-2.5">
-                      <div className="p-1.5 bg-zinc-900/60 rounded-lg border border-zinc-800/50">
+                      <div className="p-1.5 bg-muted rounded-lg border border-border">
                         <FileText className="size-4 text-muted-foreground group-hover:text-primary transition-colors" />
                       </div>
-                      <span className="truncate max-w-[200px] md:max-w-xs">{resume.file_name}</span>
+                      <span className="truncate max-w-[200px] md:max-w-xs text-foreground">{resume.file_name}</span>
                       {idx === 0 && (
-                        <span className="text-[9px] uppercase tracking-wider font-extrabold bg-primary/10 text-primary border border-primary/20 px-2 py-0.5 rounded-full ml-1 shadow-sm">Primary</span>
+                        <span className="text-[9px] uppercase tracking-wider font-extrabold bg-primary/10 text-primary border border-primary/20 px-2 py-0.5 rounded-full ml-1 shadow-xs">Primary</span>
                       )}
                     </td>
                     <td className="px-6 py-4 text-muted-foreground font-medium whitespace-nowrap">
@@ -212,13 +212,13 @@ export default function ResumeClient({ initialResumes }: { initialResumes: Resum
                       {formatBytes(resume.file_size)}
                     </td>
                     <td className="px-6 py-4">
-                      <span className="inline-flex items-center rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-bold text-emerald-400 border border-emerald-500/20 shadow-sm">
+                      <span className="inline-flex items-center rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-bold text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 shadow-xs">
                         Parsed
                       </span>
                     </td>
                     <td className="px-6 py-4 text-right">
                       <div className="flex items-center justify-end gap-1.5">
-                        <Button variant="ghost" size="icon" className="size-9 rounded-lg hover:bg-zinc-800/40 hover:text-primary transition-all duration-150" onClick={() => handleDownload(resume)}>
+                        <Button variant="ghost" size="icon" className="size-9 rounded-lg hover:bg-muted hover:text-primary transition-all duration-150" onClick={() => handleDownload(resume)}>
                           <Download className="size-4" />
                         </Button>
                         <Button variant="ghost" size="icon" className="size-9 rounded-lg text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition-all duration-150" onClick={() => handleDelete(resume)}>

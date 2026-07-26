@@ -102,14 +102,14 @@ export async function POST(req: Request) {
         user_id: user.id,
         file_path: filePath,
         file_name: file.name,
-        file_size: file.size,
         professional_summary: parsedData.professional_summary
       })
       .select()
       .single()
 
     if (resumeError || !resumeRecord) {
-      throw new Error("Failed to insert resume record")
+      console.error("Supabase insert error:", resumeError)
+      throw new Error("Failed to insert resume record: " + (resumeError?.message || "Unknown error"))
     }
 
     const resumeId = resumeRecord.id

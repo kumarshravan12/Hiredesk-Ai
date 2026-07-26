@@ -2,16 +2,16 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { HugeiconsIcon } from "@hugeicons/react"
+import { useState, useEffect } from "react"
+import { createClient } from "@/lib/supabase/client"
 import {
-  Briefcase01Icon,
-  Coins01Icon,
-  CreditCardIcon,
-  File01Icon,
-  Settings01Icon,
-  TaskDaily01Icon,
-  UserIcon,
-} from "@hugeicons/core-free-icons"
+  Briefcase,
+  FileText,
+  User,
+  BarChart2,
+  CreditCard,
+  Coins,
+} from "lucide-react"
 import {
   Sidebar,
   SidebarContent,
@@ -27,34 +27,32 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar"
 import { Progress } from "@/components/ui/progress"
-import { Logo } from "@/components/ui/logo"
 import { cn } from "@/lib/utils"
 
-const CREDITS_USED = 150
+const CREDITS_REMAINING = 150
 const CREDITS_TOTAL = 200
-const CREDITS_REMAINING = CREDITS_TOTAL - CREDITS_USED
-const CREDITS_PERCENT = (CREDITS_USED / CREDITS_TOTAL) * 100
+const CREDITS_PERCENT = (CREDITS_REMAINING / CREDITS_TOTAL) * 100
 
 const mainNavItems = [
   {
     title: "Jobs",
     href: "/dashboard/jobs",
-    icon: Briefcase01Icon,
+    icon: Briefcase,
   },
   {
     title: "Resume",
     href: "/dashboard/resume",
-    icon: File01Icon,
+    icon: FileText,
   },
   {
     title: "Profile",
     href: "/dashboard/profile",
-    icon: UserIcon,
+    icon: User,
   },
   {
     title: "Application Status",
     href: "/dashboard/application-status",
-    icon: TaskDaily01Icon,
+    icon: BarChart2,
   },
 ] as const
 
@@ -62,12 +60,12 @@ const footerNavItems = [
   {
     title: "Billing / Credits",
     href: "/dashboard/billing",
-    icon: CreditCardIcon,
+    icon: CreditCard,
   },
   {
     title: "Profile Settings",
     href: "/dashboard/settings",
-    icon: Settings01Icon,
+    icon: null, // Handled customly with user initials avatar
   },
 ] as const
 
@@ -82,7 +80,7 @@ function SidebarCredits() {
           tooltip={`${CREDITS_REMAINING} credits remaining`}
           render={<Link href="/dashboard/billing" />}
         >
-          <HugeiconsIcon icon={Coins01Icon} strokeWidth={2} />
+          <Coins className="size-5 text-muted-foreground" />
           <span>Credits</span>
         </SidebarMenuButton>
       </SidebarMenuItem>
@@ -90,26 +88,24 @@ function SidebarCredits() {
   }
 
   return (
-    <div className="rounded-xl border border-emerald-500/15 bg-gradient-to-br from-emerald-500/10 to-emerald-500/0 p-4 shadow-md backdrop-blur-md">
-      <div className="mb-3 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <div className="flex size-6 items-center justify-center rounded-full bg-emerald-500/20 shadow-inner">
-            <HugeiconsIcon
-              icon={Coins01Icon}
-              strokeWidth={2}
-              className="size-3.5 text-primary"
-            />
-          </div>
-          <span className="text-xs font-semibold tracking-wide">Credits remaining</span>
-        </div>
-        <span className="text-xs font-bold tabular-nums text-primary">
-          {CREDITS_REMAINING} left
-        </span>
+    <div className="rounded-2xl bg-primary/10 p-4 mb-4 select-none border border-primary/15">
+      <div className="mb-2">
+        <span className="text-[11px] font-semibold text-muted-foreground tracking-wide">Credits remaining</span>
       </div>
-      <Progress value={CREDITS_PERCENT} className="h-2 bg-zinc-800/50" />
-      <div className="mt-2.5 flex w-full items-center justify-between text-[10px] text-muted-foreground font-semibold">
-        <span>{CREDITS_USED} used</span>
-        <span>{CREDITS_TOTAL} total</span>
+      <div className="flex items-center justify-between mb-3">
+        <div className="flex items-baseline gap-1">
+          <span className="text-xl font-bold text-foreground">{CREDITS_REMAINING}</span>
+          <span className="text-sm font-semibold text-muted-foreground/60">/ {CREDITS_TOTAL}</span>
+        </div>
+        <div className="flex size-8 items-center justify-center rounded-lg bg-primary/20 text-emerald-500 dark:text-emerald-400">
+          <Coins className="size-4.5 stroke-[2.5]" />
+        </div>
+      </div>
+      <Progress value={CREDITS_PERCENT} className="w-full" />
+      <div className="mt-3">
+        <span className="text-[10px] text-muted-foreground font-semibold hover:underline cursor-pointer">
+          Manage billing and credits
+        </span>
       </div>
     </div>
   )
@@ -117,6 +113,36 @@ function SidebarCredits() {
 
 export function AppSidebar() {
   const pathname = usePathname()
+  const [userInitials, setUserInitials] = useState("N")
+
+  useEffect(() => {
+    const supabase = createClient()
+    
+    async function fetchProfile() {
+      try {
+        const { data: { user } } = await supabase.auth.getUser()
+        if (user) {
+          const { data: profile } = await supabase
+            .from("profiles")
+            .select("full_name")
+            .eq("id", user.id)
+            .single()
+          
+          if (profile?.full_name) {
+            const names = profile.full_name.trim().split(/\s+/)
+            const initials = names.map((n: string) => n[0]).join("").toUpperCase()
+            setUserInitials(initials.slice(0, 2))
+          } else if (user.email) {
+            setUserInitials(user.email[0].toUpperCase())
+          }
+        }
+      } catch (e) {
+        console.error("Error loading profile initials:", e)
+      }
+    }
+
+    fetchProfile()
+  }, [])
 
   function isActive(href: string) {
     if (href === "/dashboard") {
@@ -126,34 +152,34 @@ export function AppSidebar() {
   }
 
   return (
-    <Sidebar collapsible="icon">
-      <SidebarHeader>
+    <Sidebar collapsible="icon" className="border-r border-sidebar-border bg-sidebar">
+      <SidebarHeader className="border-b border-sidebar-border/50 py-4 px-4">
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton
               size="lg"
               render={<Link href="/dashboard" />}
-              tooltip="Hiredesk AI"
-              className="hover:bg-transparent"
+              tooltip="HireDesk AI"
+              className="hover:bg-transparent px-0"
             >
-              <Logo className="size-8 shrink-0" />
-              <div className="grid flex-1 text-left leading-tight ml-1.5">
-                <span className="truncate font-extrabold text-lg tracking-tight bg-gradient-to-r from-primary to-emerald-400 bg-clip-text text-transparent">Hiredesk AI</span>
-                <span className="truncate text-[10px] tracking-widest uppercase font-bold text-muted-foreground">
-                  Dashboard
-                </span>
+              <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary font-extrabold text-primary-foreground text-xs select-none">
+                HA
+              </div>
+              <div className="grid flex-1 text-left leading-tight ml-2">
+                <span className="truncate font-bold text-base text-foreground tracking-tight">HireDesk AI</span>
               </div>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
 
-      <SidebarContent>
+      <SidebarContent className="px-2 pt-4">
         <SidebarGroup>
           <SidebarGroupContent>
-            <SidebarMenu className="gap-1">
+            <SidebarMenu className="gap-1.5">
               {mainNavItems.map((item) => {
                 const active = isActive(item.href)
+                const Icon = item.icon
                 return (
                   <SidebarMenuItem key={item.href}>
                     <SidebarMenuButton
@@ -161,14 +187,14 @@ export function AppSidebar() {
                       tooltip={item.title}
                       render={<Link href={item.href} />}
                       className={cn(
-                        "relative transition-all duration-200 h-10 px-3",
+                        "relative transition-all duration-200 h-10 px-3 overflow-hidden rounded-xl",
                         active 
-                          ? "bg-gradient-to-r from-primary/10 to-primary/0 text-primary font-semibold border-l-2 border-primary rounded-l-none pl-3" 
-                          : "text-muted-foreground hover:text-foreground hover:bg-zinc-900/30"
+                          ? "bg-primary/15 text-foreground font-bold" 
+                          : "text-muted-foreground hover:text-foreground hover:bg-sidebar-accent/50"
                       )}
                     >
-                      <HugeiconsIcon icon={item.icon} strokeWidth={2} className={cn("size-4", active && "text-primary")} />
-                      <span>{item.title}</span>
+                      <Icon className={cn("size-5 shrink-0", active ? "text-foreground stroke-[2.5]" : "text-muted-foreground")} />
+                      <span className="tracking-tight">{item.title}</span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 )
@@ -178,14 +204,16 @@ export function AppSidebar() {
         </SidebarGroup>
       </SidebarContent>
 
-      <SidebarFooter>
-        <SidebarSeparator className="bg-zinc-800/40" />
-        <SidebarGroup className="py-2">
+      <SidebarFooter className="px-2 pb-4">
+        <SidebarSeparator className="bg-sidebar-border mb-4 mx-2" />
+        <SidebarGroup className="py-0">
           <SidebarGroupContent className="space-y-4">
             <SidebarCredits />
-            <SidebarMenu className="gap-1">
+            <SidebarMenu className="gap-1.5">
               {footerNavItems.map((item) => {
                 const active = isActive(item.href)
+                const isProfileSettings = item.title === "Profile Settings"
+                const Icon = item.icon
                 return (
                   <SidebarMenuItem key={item.href}>
                     <SidebarMenuButton
@@ -193,14 +221,20 @@ export function AppSidebar() {
                       tooltip={item.title}
                       render={<Link href={item.href} />}
                       className={cn(
-                        "relative transition-all duration-200 h-10 px-3",
+                        "relative transition-all duration-200 h-10 px-3 overflow-hidden rounded-xl",
                         active 
-                          ? "bg-gradient-to-r from-primary/10 to-primary/0 text-primary font-semibold border-l-2 border-primary rounded-l-none pl-3" 
-                          : "text-muted-foreground hover:text-foreground hover:bg-zinc-900/30"
+                          ? "bg-primary/15 text-foreground font-bold" 
+                          : "text-muted-foreground hover:text-foreground hover:bg-sidebar-accent/50"
                       )}
                     >
-                      <HugeiconsIcon icon={item.icon} strokeWidth={2} className={cn("size-4", active && "text-primary")} />
-                      <span>{item.title}</span>
+                      {isProfileSettings ? (
+                        <div className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground text-[10px] font-bold font-sans shadow-xs">
+                          {userInitials}
+                        </div>
+                      ) : (
+                        Icon && <Icon className={cn("size-5 shrink-0", active ? "text-foreground stroke-[2.5]" : "text-muted-foreground")} />
+                      )}
+                      <span className="tracking-tight">{item.title}</span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 )
