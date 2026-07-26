@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server"
 import { AppSidebar } from "@/components/dashboard/app-sidebar"
 import { SignOutButton } from "@/components/auth/sign-out-button"
 import { ResumeOnboardingModal } from "@/components/dashboard/resume-onboarding-modal"
+import { DashboardBreadcrumb } from "@/components/dashboard/dashboard-breadcrumb"
 import {
   SidebarInset,
   SidebarProvider,
@@ -36,12 +37,13 @@ export default async function DashboardLayout({
       <TooltipProvider delay={0}>
         <AppSidebar />
         <SidebarInset>
-          <header className="flex h-12 shrink-0 items-center gap-2 border-b px-4">
-            <SidebarTrigger className="-ml-1" />
+          <header className="flex h-12 shrink-0 items-center gap-2 border-b bg-card border-border px-4 shadow-xs">
+            <SidebarTrigger className="-ml-1 text-foreground hover:bg-muted" />
             <Separator
               orientation="vertical"
-              className="mr-2 data-vertical:h-4 data-vertical:self-auto"
+              className="mr-2 data-vertical:h-4 data-vertical:self-auto bg-border"
             />
+            <DashboardBreadcrumb />
             <div className="flex flex-1 items-center justify-end">
               <SignOutButton />
             </div>

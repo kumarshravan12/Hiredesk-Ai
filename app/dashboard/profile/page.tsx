@@ -24,7 +24,7 @@ export default async function ProfilePage() {
 
   const resumeId = resumes?.[0]?.id
 
-  let initialData = { profile: profile || {}, resumes: resumes || [] }
+  let initialData: Record<string, any> = { profile: profile || {}, resumes: resumes || [] }
 
   if (resumeId) {
     const [exp, edu, skills, projects] = await Promise.all([

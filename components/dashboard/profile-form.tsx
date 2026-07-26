@@ -183,7 +183,7 @@ export function ProfileForm({ initialData }: { initialData: Record<string, any> 
 
     return (
       <div className="relative flex items-center justify-center">
-        <svg className="transform -rotate-90 w-32 h-32 drop-shadow-[0_0_12px_rgba(16,185,129,0.15)]">
+        <svg className="transform -rotate-90 w-32 h-32">
           {/* Background circle */}
           <circle
             cx="64"
@@ -192,24 +192,24 @@ export function ProfileForm({ initialData }: { initialData: Record<string, any> 
             stroke="currentColor"
             strokeWidth="6"
             fill="transparent"
-            className="text-zinc-800/60 dark:text-zinc-800/40"
+            className="text-muted/40"
           />
           {/* Progress circle */}
           <circle
             cx="64"
             cy="64"
             r={radius}
-            stroke="#10B981"
+            stroke="currentColor"
             strokeWidth="6"
             fill="transparent"
             strokeDasharray={circumference}
             strokeDashoffset={strokeDashoffset}
-            className="transition-all duration-1000 ease-in-out"
+            className="transition-all duration-1000 ease-in-out text-primary"
             strokeLinecap="round"
           />
         </svg>
         <div className="absolute flex flex-col items-center justify-center">
-          <span className="text-3xl font-extrabold text-emerald-500 tracking-tight">{percentage}%</span>
+          <span className="text-3xl font-extrabold text-foreground tracking-tight">{percentage}%</span>
           <span className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">Complete</span>
         </div>
       </div>
@@ -217,16 +217,16 @@ export function ProfileForm({ initialData }: { initialData: Record<string, any> 
   };
 
   const ProgressLine = ({ label, percentage }: { label: string, percentage: number }) => (
-    <div className="flex items-center justify-between text-xs py-3 border-b border-zinc-800/30 last:border-0">
+    <div className="flex items-center justify-between text-xs py-3 border-b border-border/40 last:border-0">
       <span className="font-semibold text-muted-foreground hover:text-foreground transition-colors">{label}</span>
       <div className="flex items-center gap-3">
-        <div className="w-28 h-1.5 bg-zinc-850 dark:bg-zinc-900/80 rounded-full overflow-hidden">
+        <div className="w-28 h-1.5 bg-muted rounded-full overflow-hidden">
           <div 
-            className="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-700" 
+            className="h-full bg-gradient-to-r from-primary to-emerald-500 rounded-full transition-all duration-700" 
             style={{ width: `${percentage}%` }}
           />
         </div>
-        <span className="w-8 text-right font-bold text-emerald-500">{percentage}%</span>
+        <span className="w-8 text-right font-bold text-emerald-500 dark:text-primary">{percentage}%</span>
       </div>
     </div>
   )
@@ -236,7 +236,7 @@ export function ProfileForm({ initialData }: { initialData: Record<string, any> 
       
       {/* LEFT COLUMN: PROFILE COMPLETENESS */}
       <div className="lg:col-span-4 space-y-6">
-        <div className="rounded-2xl border border-zinc-800/40 bg-gradient-to-b from-zinc-900/40 to-zinc-950/20 p-6 shadow-xl backdrop-blur-sm">
+        <div className="rounded-2xl border border-border bg-linear-to-b from-card to-card/50 p-6 shadow-xl backdrop-blur-xs">
           <h3 className="font-extrabold text-lg tracking-tight mb-2">Profile completeness</h3>
           <p className="text-sm text-muted-foreground mb-8">
             {completeness.totalScore === 100 
@@ -247,7 +247,7 @@ export function ProfileForm({ initialData }: { initialData: Record<string, any> 
           <div className="flex flex-col items-center justify-center mb-6">
             <CircularProgress percentage={completeness.totalScore} />
             
-            <div className="mt-6 bg-emerald-500/10 text-emerald-400 px-4 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 border border-emerald-500/20 shadow-inner">
+            <div className="mt-6 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-4 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 border border-emerald-500/20 shadow-inner">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
@@ -256,7 +256,7 @@ export function ProfileForm({ initialData }: { initialData: Record<string, any> 
             </div>
           </div>
 
-          <div className="mt-8 border-t border-zinc-800/40 pt-4">
+          <div className="mt-8 border-t border-border pt-4">
             <ProgressLine label="Personal info" percentage={completeness.scores.personal} />
             <ProgressLine label="Summary" percentage={completeness.scores.summary} />
             <ProgressLine label="Skills" percentage={completeness.scores.skills} />
@@ -272,7 +272,7 @@ export function ProfileForm({ initialData }: { initialData: Record<string, any> 
         <form onSubmit={form.handleSubmit(onSubmit)}>
           
           {/* TABS NAVIGATION */}
-          <div className="flex items-center gap-1 overflow-x-auto border-b border-zinc-800/40 pb-px mb-8 scrollbar-hide">
+          <div className="flex items-center gap-1 overflow-x-auto border-b border-border pb-px mb-8 scrollbar-hide">
             {TABS.map((tab) => {
               const Icon = tab.icon
               const isActive = activeTab === tab.id
@@ -285,7 +285,7 @@ export function ProfileForm({ initialData }: { initialData: Record<string, any> 
                     "flex items-center gap-2 px-4 py-3.5 text-sm font-semibold transition-all duration-200 border-b-2 whitespace-nowrap outline-none",
                     isActive 
                       ? "border-primary text-primary" 
-                      : "border-transparent text-muted-foreground hover:text-foreground hover:border-zinc-800/60"
+                      : "border-transparent text-muted-foreground hover:text-foreground hover:border-border"
                   )}
                 >
                   <Icon className={cn("size-4", isActive ? "text-primary" : "text-muted-foreground")} />
@@ -303,35 +303,35 @@ export function ProfileForm({ initialData }: { initialData: Record<string, any> 
               <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-300">
                 <div className="space-y-2">
                   <Label className="font-bold text-xs tracking-wider uppercase text-muted-foreground">Full Name</Label>
-                  <Input {...form.register("full_name")} className="h-11 bg-zinc-900/10 border-zinc-800 focus:border-primary/50 focus:ring-primary/10 rounded-xl" />
+                  <Input {...form.register("full_name")} className="h-11 bg-muted/20 border-border focus-visible:ring-primary/15 rounded-xl text-foreground" />
                 </div>
                 <div className="space-y-2">
                   <Label className="font-bold text-xs tracking-wider uppercase text-muted-foreground">Email</Label>
-                  <Input {...form.register("email")} type="email" className="h-11 bg-zinc-900/10 border-zinc-800 focus:border-primary/50 focus:ring-primary/10 rounded-xl" />
+                  <Input {...form.register("email")} type="email" className="h-11 bg-muted/20 border-border focus-visible:ring-primary/15 rounded-xl text-foreground" />
                 </div>
                 <div className="space-y-2">
                   <Label className="font-bold text-xs tracking-wider uppercase text-muted-foreground">Phone</Label>
-                  <Input {...form.register("phone")} className="h-11 bg-zinc-900/10 border-zinc-800 focus:border-primary/50 focus:ring-primary/10 rounded-xl" />
+                  <Input {...form.register("phone")} className="h-11 bg-muted/20 border-border focus-visible:ring-primary/15 rounded-xl text-foreground" />
                 </div>
                 <div className="space-y-2">
                   <Label className="font-bold text-xs tracking-wider uppercase text-muted-foreground">Location</Label>
-                  <Input {...form.register("location")} className="h-11 bg-zinc-900/10 border-zinc-800 focus:border-primary/50 focus:ring-primary/10 rounded-xl" />
+                  <Input {...form.register("location")} className="h-11 bg-muted/20 border-border focus-visible:ring-primary/15 rounded-xl text-foreground" />
                 </div>
                 <div className="space-y-2">
                   <Label className="font-bold text-xs tracking-wider uppercase text-muted-foreground">Headline</Label>
-                  <Input {...form.register("headline")} className="h-11 bg-zinc-900/10 border-zinc-800 focus:border-primary/50 focus:ring-primary/10 rounded-xl" />
+                  <Input {...form.register("headline")} className="h-11 bg-muted/20 border-border focus-visible:ring-primary/15 rounded-xl text-foreground" />
                 </div>
                 <div className="space-y-2">
                   <Label className="font-bold text-xs tracking-wider uppercase text-muted-foreground">LinkedIn URL</Label>
-                  <Input {...form.register("linkedin_url")} className="h-11 bg-zinc-900/10 border-zinc-800 focus:border-primary/50 focus:ring-primary/10 rounded-xl" />
+                  <Input {...form.register("linkedin_url")} className="h-11 bg-muted/20 border-border focus-visible:ring-primary/15 rounded-xl text-foreground" />
                 </div>
                 <div className="space-y-2">
                   <Label className="font-bold text-xs tracking-wider uppercase text-muted-foreground">GitHub URL</Label>
-                  <Input {...form.register("github_url")} className="h-11 bg-zinc-900/10 border-zinc-800 focus:border-primary/50 focus:ring-primary/10 rounded-xl" />
+                  <Input {...form.register("github_url")} className="h-11 bg-muted/20 border-border focus-visible:ring-primary/15 rounded-xl text-foreground" />
                 </div>
                 <div className="space-y-2">
                   <Label className="font-bold text-xs tracking-wider uppercase text-muted-foreground">Website</Label>
-                  <Input {...form.register("website")} className="h-11 bg-zinc-900/10 border-zinc-800 focus:border-primary/50 focus:ring-primary/10 rounded-xl" />
+                  <Input {...form.register("website")} className="h-11 bg-muted/20 border-border focus-visible:ring-primary/15 rounded-xl text-foreground" />
                 </div>
               </div>
             )}
@@ -343,7 +343,7 @@ export function ProfileForm({ initialData }: { initialData: Record<string, any> 
                   <Label className="font-bold text-xs tracking-wider uppercase text-muted-foreground">Professional Summary</Label>
                   <Textarea 
                     {...form.register("professional_summary")}
-                    className="min-h-[220px] bg-zinc-900/10 border-zinc-800 focus:border-primary/50 focus:ring-primary/10 rounded-xl"
+                    className="min-h-[220px] bg-muted/20 border-border focus-visible:ring-primary/15 rounded-xl text-foreground"
                     placeholder="Briefly describe your professional background..."
                   />
                 </div>
@@ -354,13 +354,13 @@ export function ProfileForm({ initialData }: { initialData: Record<string, any> 
             {activeTab === "skills" && (
               <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-300">
                 <div className="flex justify-end">
-                  <Button type="button" variant="outline" size="sm" onClick={() => appendSkill({ skill_name: "" })} className="rounded-xl border-zinc-800 hover:bg-zinc-800/40">
+                  <Button type="button" variant="outline" size="sm" onClick={() => appendSkill({ skill_name: "" })} className="rounded-xl border-border hover:bg-muted">
                     <Plus className="size-4 mr-2" /> Add Skill
                   </Button>
                 </div>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                   {skillFields.map((field, index) => (
-                    <div key={field.id} className="flex items-center gap-2 bg-zinc-900/10 border border-zinc-800/80 p-2 rounded-xl focus-within:ring-2 focus-within:ring-primary/10 focus-within:border-primary/50 transition-all duration-200">
+                    <div key={field.id} className="flex items-center gap-2 bg-muted/20 border border-border p-2 rounded-xl focus-within:ring-2 focus-within:ring-primary/15 focus-within:border-primary/50 transition-all duration-200">
                       <Input 
                         {...form.register(`skills.${index}.skill_name`)}
                         className="h-8 border-none bg-transparent focus-visible:ring-0 px-2 focus:ring-0 focus:border-none focus:outline-none shadow-none"
@@ -379,12 +379,12 @@ export function ProfileForm({ initialData }: { initialData: Record<string, any> 
             {activeTab === "experience" && (
               <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-300">
                 <div className="flex justify-end">
-                  <Button type="button" variant="outline" size="sm" onClick={() => appendExp({ company_name: "", job_title: "" })} className="rounded-xl border-zinc-800 hover:bg-zinc-800/40">
+                  <Button type="button" variant="outline" size="sm" onClick={() => appendExp({ company_name: "", job_title: "" })} className="rounded-xl border-border hover:bg-muted">
                     <Plus className="size-4 mr-2" /> Add Experience
                   </Button>
                 </div>
                 {expFields.map((field, index) => (
-                  <div key={field.id} className="p-6 rounded-2xl border border-zinc-800/40 bg-zinc-900/5 hover:bg-zinc-900/10 transition-colors relative group shadow-sm">
+                  <div key={field.id} className="p-6 rounded-2xl border border-border bg-card/50 hover:bg-card transition-colors relative group shadow-xs">
                     <Button 
                       type="button" 
                       variant="ghost" 
@@ -397,19 +397,19 @@ export function ProfileForm({ initialData }: { initialData: Record<string, any> 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
                       <div className="space-y-2">
                         <Label className="font-bold text-xs tracking-wider uppercase text-muted-foreground">Company Name</Label>
-                        <Input {...form.register(`work_experience.${index}.company_name`)} className="bg-transparent border-zinc-800" />
+                        <Input {...form.register(`work_experience.${index}.company_name`)} className="bg-transparent border-border focus-visible:ring-primary/15 rounded-xl" />
                       </div>
                       <div className="space-y-2">
                         <Label className="font-bold text-xs tracking-wider uppercase text-muted-foreground">Job Title</Label>
-                        <Input {...form.register(`work_experience.${index}.job_title`)} className="bg-transparent border-zinc-800" />
+                        <Input {...form.register(`work_experience.${index}.job_title`)} className="bg-transparent border-border focus-visible:ring-primary/15 rounded-xl" />
                       </div>
                       <div className="space-y-2">
                         <Label className="font-bold text-xs tracking-wider uppercase text-muted-foreground">Start Date</Label>
-                        <Input {...form.register(`work_experience.${index}.start_date`)} placeholder="e.g. Jan 2020" className="bg-transparent border-zinc-800" />
+                        <Input {...form.register(`work_experience.${index}.start_date`)} placeholder="e.g. Jan 2020" className="bg-transparent border-border focus-visible:ring-primary/15 rounded-xl" />
                       </div>
                       <div className="space-y-2">
                         <Label className="font-bold text-xs tracking-wider uppercase text-muted-foreground">End Date</Label>
-                        <Input {...form.register(`work_experience.${index}.end_date`)} placeholder="e.g. Present" className="bg-transparent border-zinc-800" />
+                        <Input {...form.register(`work_experience.${index}.end_date`)} placeholder="e.g. Present" className="bg-transparent border-border focus-visible:ring-primary/15 rounded-xl" />
                       </div>
                     </div>
                   </div>
@@ -421,12 +421,12 @@ export function ProfileForm({ initialData }: { initialData: Record<string, any> 
             {activeTab === "education" && (
               <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-300">
                 <div className="flex justify-end">
-                  <Button type="button" variant="outline" size="sm" onClick={() => appendEdu({ institution: "", degree: "" })} className="rounded-xl border-zinc-800 hover:bg-zinc-800/40">
+                  <Button type="button" variant="outline" size="sm" onClick={() => appendEdu({ institution: "", degree: "" })} className="rounded-xl border-border hover:bg-muted">
                     <Plus className="size-4 mr-2" /> Add Education
                   </Button>
                 </div>
                 {eduFields.map((field, index) => (
-                  <div key={field.id} className="p-6 rounded-2xl border border-zinc-800/40 bg-zinc-900/5 hover:bg-zinc-900/10 transition-colors relative group shadow-sm">
+                  <div key={field.id} className="p-6 rounded-2xl border border-border bg-card/50 hover:bg-card transition-colors relative group shadow-xs">
                     <Button 
                       type="button" 
                       variant="ghost" 
@@ -439,19 +439,19 @@ export function ProfileForm({ initialData }: { initialData: Record<string, any> 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
                       <div className="space-y-2">
                         <Label className="font-bold text-xs tracking-wider uppercase text-muted-foreground">Institution</Label>
-                        <Input {...form.register(`education.${index}.institution`)} className="bg-transparent border-zinc-800" />
+                        <Input {...form.register(`education.${index}.institution`)} className="bg-transparent border-border focus-visible:ring-primary/15 rounded-xl" />
                       </div>
                       <div className="space-y-2">
                         <Label className="font-bold text-xs tracking-wider uppercase text-muted-foreground">Degree</Label>
-                        <Input {...form.register(`education.${index}.degree`)} className="bg-transparent border-zinc-800" />
+                        <Input {...form.register(`education.${index}.degree`)} className="bg-transparent border-border focus-visible:ring-primary/15 rounded-xl" />
                       </div>
                       <div className="space-y-2">
                         <Label className="font-bold text-xs tracking-wider uppercase text-muted-foreground">Start Date</Label>
-                        <Input {...form.register(`education.${index}.start_date`)} className="bg-transparent border-zinc-800" />
+                        <Input {...form.register(`education.${index}.start_date`)} className="bg-transparent border-border focus-visible:ring-primary/15 rounded-xl" />
                       </div>
                       <div className="space-y-2">
                         <Label className="font-bold text-xs tracking-wider uppercase text-muted-foreground">End Date</Label>
-                        <Input {...form.register(`education.${index}.end_date`)} className="bg-transparent border-zinc-800" />
+                        <Input {...form.register(`education.${index}.end_date`)} className="bg-transparent border-border focus-visible:ring-primary/15 rounded-xl" />
                       </div>
                     </div>
                   </div>
@@ -463,13 +463,13 @@ export function ProfileForm({ initialData }: { initialData: Record<string, any> 
             {activeTab === "projects" && (
               <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-300">
                 <div className="flex justify-end">
-                  <Button type="button" variant="outline" size="sm" onClick={() => appendProj({ project_name: "" })} className="rounded-xl border-zinc-800 hover:bg-zinc-800/40">
+                  <Button type="button" variant="outline" size="sm" onClick={() => appendProj({ project_name: "" })} className="rounded-xl border-border hover:bg-muted">
                     <Plus className="size-4 mr-2" /> Add Project
                   </Button>
                 </div>
                 {projFields.map((field, index) => (
-                  <div key={field.id} className="p-6 rounded-2xl border border-zinc-800/40 bg-zinc-900/5 hover:bg-zinc-900/10 transition-colors relative shadow-sm">
-                    <h4 className="font-bold tracking-tight mb-4 text-base">Project {index + 1}</h4>
+                  <div key={field.id} className="p-6 rounded-2xl border border-border bg-card/50 hover:bg-card transition-colors relative shadow-xs">
+                    <h4 className="font-bold tracking-tight mb-4 text-base text-foreground">Project {index + 1}</h4>
                     <Button 
                       type="button" 
                       variant="ghost" 
@@ -482,15 +482,15 @@ export function ProfileForm({ initialData }: { initialData: Record<string, any> 
                     <div className="space-y-4">
                       <div className="space-y-2">
                         <Label className="font-bold text-xs tracking-wider uppercase text-muted-foreground">Name</Label>
-                        <Input {...form.register(`projects.${index}.project_name`)} className="bg-transparent border-zinc-800" />
+                        <Input {...form.register(`projects.${index}.project_name`)} className="bg-transparent border-border focus-visible:ring-primary/15 rounded-xl" />
                       </div>
                       <div className="space-y-2">
                         <Label className="font-bold text-xs tracking-wider uppercase text-muted-foreground">URL</Label>
-                        <Input {...form.register(`projects.${index}.link`)} className="bg-transparent border-zinc-800" />
+                        <Input {...form.register(`projects.${index}.link`)} className="bg-transparent border-border focus-visible:ring-primary/15 rounded-xl" />
                       </div>
                       <div className="space-y-2">
                         <Label className="font-bold text-xs tracking-wider uppercase text-muted-foreground">Description</Label>
-                        <Textarea {...form.register(`projects.${index}.description`)} className="min-h-[100px] bg-transparent border-zinc-800" />
+                        <Textarea {...form.register(`projects.${index}.description`)} className="min-h-[100px] bg-transparent border-border focus-visible:ring-primary/15 rounded-xl" />
                       </div>
                     </div>
                   </div>
@@ -499,10 +499,10 @@ export function ProfileForm({ initialData }: { initialData: Record<string, any> 
             )}
 
             {/* SUBMIT BUTTON - Always visible at the bottom of the active tab */}
-            <div className="pt-8 border-t border-zinc-800/30">
+            <div className="pt-8 border-t border-border">
               <Button 
                 type="submit" 
-                className="w-full bg-[#a3e635] hover:bg-[#86d926] active:scale-[0.99] text-black font-extrabold text-sm tracking-wider uppercase h-12 rounded-xl transition-all duration-150 shadow-lg shadow-[#a3e635]/10" 
+                className="w-full bg-primary hover:bg-primary/95 text-primary-foreground font-extrabold text-sm tracking-wider uppercase h-12 rounded-xl active:scale-[0.99] transition-all duration-150 shadow-md shadow-primary/10" 
                 disabled={isSaving}
               >
                 {isSaving ? <Loader2 className="mr-2 size-5 animate-spin" /> : null}
